@@ -4,5 +4,8 @@
 # Comms
 legcord                    # Discord client (legcord-bin = prebuilt alternative)
 
+# Dev
+bruno-bin                  # API client (bruno = build from source)
+
 # Media
 tidal-hifi-bin             # Tidal streaming (wraps the web player)

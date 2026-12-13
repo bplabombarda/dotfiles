@@ -28,6 +28,10 @@ docker
 docker-compose
 docker-buildx
 
+# Apps
+obsidian
+reaper              # DAW (evaluation licence; pay to remove the nag)
+
 # AI coding agents (Claude Code is installed by scripts/04-claude.sh)
 openai-codex
 
