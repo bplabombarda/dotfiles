@@ -40,4 +40,20 @@ while read -r src dest; do
     ok "copied $src → ~/$dest"
 done < <(read_list "$DOTFILES/configs/manifest")
 
+# --- T3 Code theme ----------------------------------------------------------
+# The theme file is copied above; selecting it lives in T3's own settings.json.
+# ~/.t3/bin/t3 only appears after T3's first launch, so call its bundled CLI directly.
+t3app=/opt/t3code-bin/t3code
+if [[ -x $t3app ]]; then
+    t3() { T3CODE_HOME="${T3CODE_HOME:-$HOME/.t3}" ELECTRON_RUN_AS_NODE=1 \
+        "$t3app" /opt/t3code-bin/resources/app.asar/apps/server/dist/bin.mjs "$@"; }
+    if t3 theme show 2>/dev/null | grep -q '^Environment theme: "rose-pine"'; then
+        ok "T3 Code theme already rose-pine"
+    elif t3 theme set rose-pine >/dev/null 2>&1; then
+        ok "set T3 Code theme to rose-pine"
+    else
+        warn "could not set T3 Code theme; run: ~/.t3/bin/t3 theme set rose-pine"
+    fi
+fi
+
 [[ -d $backup ]] && warn "originals saved in $backup" || true

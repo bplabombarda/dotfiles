@@ -20,7 +20,7 @@ Run single steps by name: `./install.sh ssh`, `./install.sh packages apps`. Ever
 | `02-packages` | Installs `packages/pacman.txt` + `packages/aur.txt` |
 | `03-1password` | Imports 1Password's signing key, installs `1password` + `1password-cli` |
 | `04-claude` | Native Claude Code installer |
-| `05-dotfiles` | `stow --no-folding` every dir in `stow/` into `$HOME`, then copies the files listed in `configs/manifest`; anything replaced is backed up to `~/.dotfiles-backup/` |
+| `05-dotfiles` | `stow --no-folding` every dir in `stow/` into `$HOME`, then copies the files listed in `configs/manifest` and selects the Rose Pine theme in T3 Code; anything replaced is backed up to `~/.dotfiles-backup/` |
 | `06-git-ssh` | Prompts for git name/email, enables `ssh-agent.socket`, generates `~/.ssh/id_ed25519`, `gh auth login`, uploads the key, pins GitHub host keys |
 | `07-default-apps` | Sets Firefox as browser, Zed for text files |
 | `08-system` | Copies `system/etc/**` into `/etc` as root (backs up originals), reloads sysctl/udev/systemd as needed, enables units in `system/services.txt`, adds you to the groups in `system/groups.txt` |
