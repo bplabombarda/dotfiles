@@ -62,3 +62,29 @@ path = "/usr/share/wallpapers/cachyos-wallpapers/Cachy_Topography3.jpg"
 
 [[wallpaper.favorite]]
 path = "/usr/share/wallpapers/cachyos-wallpapers/Cachy_Topography.jpg"
+
+[widget.brightness]
+enabled = false
+
+[widget.control-center]
+color = "secondary"
+icon_color = "secondary"
+
+[widget.media]
+enabled = false
+
+[widget.network]
+show_label = false
+
+[widget.session]
+color = "on_primary_container"
+icon_color = "on_primary_container"
+
+[widget.tray]
+enabled = false
+
+[widget.volume]
+enabled = false
+
+[widget.wallpaper]
+enabled = false
