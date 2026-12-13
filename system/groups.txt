@@ -1,0 +1,2 @@
+# Groups to add $USER to, one per line. Groups that don't exist yet are skipped.
+docker              # run docker without sudo (this is root-equivalent access)

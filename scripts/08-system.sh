@@ -13,7 +13,8 @@ changed=()
 
 mapfile -d '' files < <(find "$src/etc" -type f ! -name .gitkeep -print0 2>/dev/null)
 mapfile -t units < <(read_list "$src/services.txt")
-if (( ${#files[@]} == 0 && ${#units[@]} == 0 )); then
+mapfile -t groups < <(read_list "$src/groups.txt")
+if (( ${#files[@]} == 0 && ${#units[@]} == 0 && ${#groups[@]} == 0 )); then
     ok "nothing in system/ yet"; exit 0
 fi
 sudo -v
@@ -65,6 +66,17 @@ for u in "${units[@]}"; do
     else
         sudo systemctl enable --now "$u"
         ok "enabled $u"
+    fi
+done
+
+for g in "${groups[@]}"; do
+    if ! getent group "$g" >/dev/null; then
+        warn "group $g does not exist (package not installed?), skipped"
+    elif id -nG "$USER" | tr ' ' '\n' | grep -qx "$g"; then
+        ok "$USER already in $g"
+    else
+        sudo usermod -aG "$g" "$USER"
+        ok "added $USER to $g (log out and back in for it to apply)"
     fi
 done
 

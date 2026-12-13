@@ -23,7 +23,7 @@ Run single steps by name: `./install.sh ssh`, `./install.sh packages apps`. Ever
 | `05-dotfiles` | `stow --no-folding` every dir in `stow/` into `$HOME`, then copies the files listed in `configs/manifest`; anything replaced is backed up to `~/.dotfiles-backup/` |
 | `06-git-ssh` | Prompts for git name/email, enables `ssh-agent.socket`, generates `~/.ssh/id_ed25519`, `gh auth login`, uploads the key, pins GitHub host keys |
 | `07-default-apps` | Sets Firefox as browser, Zed for text files |
-| `08-system` | Copies `system/etc/**` into `/etc` as root (backs up originals), reloads sysctl/udev/systemd as needed, enables units in `system/services.txt` |
+| `08-system` | Copies `system/etc/**` into `/etc` as root (backs up originals), reloads sysctl/udev/systemd as needed, enables units in `system/services.txt`, adds you to the groups in `system/groups.txt` |
 | `09-greeter` | Switches the login screen from SDDM to greetd + Noctalia Greeter (on next reboot), initialises greeter state, allows passwordless appearance sync for you, and runs a first sync |
 
 ## Layout
