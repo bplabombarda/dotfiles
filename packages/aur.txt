@@ -3,6 +3,7 @@
 
 # Comms
 legcord                    # Discord client (legcord-bin = prebuilt alternative)
+slack-desktop              # official Slack app, repackaged from its .deb
 
 # Dev
 bruno-bin                  # API client (bruno = build from source)
