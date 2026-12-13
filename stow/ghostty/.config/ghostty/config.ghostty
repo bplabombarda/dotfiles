@@ -1,0 +1,3 @@
+# Ghostty config. Reload with ctrl+shift+, ; full reference: ghostty +show-config --default --docs
+# Theme names must match `ghostty +list-themes` exactly.
+theme = Rose Pine
