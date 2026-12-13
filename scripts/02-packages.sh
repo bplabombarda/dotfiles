@@ -10,6 +10,8 @@ if (( ${#repo[@]} )); then
     sudo pacman -Syu --needed "${repo[@]}"
 fi
 if (( ${#aur[@]} )); then
+    # AUR needs paru; install it here so this step also works when run alone.
+    have paru || bash "$DOTFILES/scripts/01-paru.sh"
     # No --noconfirm: review AUR PKGBUILDs when paru shows them.
     paru -S --needed "${aur[@]}"
 fi
