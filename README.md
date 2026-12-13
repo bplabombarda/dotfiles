@@ -23,12 +23,14 @@ Run single steps by name: `./install.sh ssh`, `./install.sh packages apps`. Ever
 | `05-dotfiles` | `stow --no-folding` every dir in `stow/` into `$HOME`, then copies the files listed in `configs/manifest`; anything replaced is backed up to `~/.dotfiles-backup/` |
 | `06-git-ssh` | Prompts for git name/email, enables `ssh-agent.socket`, generates `~/.ssh/id_ed25519`, `gh auth login`, uploads the key, pins GitHub host keys |
 | `07-default-apps` | Sets Firefox as browser, Zed for text files |
+| `08-system` | Copies `system/etc/**` into `/etc` as root (backs up originals), reloads sysctl/udev/systemd as needed, enables units in `system/services.txt` |
 
 ## Layout
 
 - `stow/<pkg>/` mirrors `$HOME`. To track a new config: move it into `stow/<pkg>/…` at the same relative path, then `./install.sh dotfiles`.
 - `configs/` holds files that are **copied** rather than linked, because their apps rewrite them (Claude Code settings, Noctalia's GUI settings: theme, wallpaper, favourites). `configs/manifest` lists where each goes. After changing those settings in the app, run `./capture.sh` and commit.
 - `~/.gitconfig` is **not** tracked: it holds your identity + anything `gh`/`git config --global` writes, and includes `~/.config/git/shared.gitconfig`.
+- `system/etc/` mirrors `/etc`. Add a file at its target path (e.g. `system/etc/sysctl.d/99-local.conf`), then `./install.sh system`. Prefer `*.d/` drop-ins over replacing whole package-owned files so package updates don't conflict. Files under `sudoers.d/` are checked with `visudo` before install.
 - `mimeapps.list` is not tracked: `xdg-mime` replaces it on write, so `07-default-apps.sh` generates it instead.
 
 ## Manual steps after install
