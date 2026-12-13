@@ -1,0 +1,5 @@
+# Files that are COPIED (not symlinked) because their app rewrites them in place.
+# <path in configs/>            <path under $HOME>
+# Apply: ./install.sh dotfiles      Capture live changes back: ./capture.sh
+claude/settings.json            .claude/settings.json
+noctalia/settings.toml          .local/state/noctalia/settings.toml

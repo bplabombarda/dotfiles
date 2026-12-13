@@ -10,9 +10,4 @@ else
     ok "Claude Code installed — run 'claude' to log in"
 fi
 
-# Seed settings only if missing. Not symlinked: Claude Code rewrites this file itself.
-mkdir -p "$HOME/.claude"
-if [[ ! -e $HOME/.claude/settings.json ]]; then
-    cp "$DOTFILES/configs/claude/settings.json" "$HOME/.claude/settings.json"
-    ok "seeded ~/.claude/settings.json"
-fi
+# ~/.claude/settings.json is applied by 05-dotfiles via configs/manifest.

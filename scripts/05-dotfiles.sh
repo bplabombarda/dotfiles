@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Symlink every package in stow/ into $HOME. Any real file in the way is moved
+# Symlink every package in stow/ into $HOME, then copy the files in configs/manifest. Any real file in the way is moved
 # to ~/.dotfiles-backup/<timestamp>/ first, so nothing is overwritten.
 set -euo pipefail
 source "$DOTFILES/lib.sh"
@@ -25,5 +25,19 @@ for pkgdir in "$DOTFILES"/stow/*/; do
     stow --no-folding -d "$DOTFILES/stow" -t "$HOME" -R "$pkg"
     ok "linked $pkg"
 done
+
+# --- copied configs (see configs/manifest) ---------------------------------
+while read -r src dest; do
+    from="$DOTFILES/configs/$src"; to="$HOME/$dest"
+    if [[ -e $to ]] && cmp -s "$from" "$to"; then ok "$dest up to date"; continue; fi
+    if [[ -e $to ]]; then
+        mkdir -p "$backup/$(dirname "$dest")"
+        cp -a "$to" "$backup/$dest"
+        warn "backed up ~/$dest"
+    fi
+    mkdir -p "$(dirname "$to")"
+    cp "$from" "$to"
+    ok "copied $src → ~/$dest"
+done < <(read_list "$DOTFILES/configs/manifest")
 
 [[ -d $backup ]] && warn "originals saved in $backup" || true

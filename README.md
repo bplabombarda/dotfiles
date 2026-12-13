@@ -19,15 +19,15 @@ Run single steps by name: `./install.sh ssh`, `./install.sh packages apps`. Ever
 | `01-paru` | Installs paru (CachyOS repo, AUR fallback) |
 | `02-packages` | Installs `packages/pacman.txt` + `packages/aur.txt` |
 | `03-1password` | Imports 1Password's signing key, installs `1password` + `1password-cli` |
-| `04-claude` | Native Claude Code installer; seeds `~/.claude/settings.json` if missing |
-| `05-dotfiles` | `stow --no-folding` every dir in `stow/` into `$HOME`; backs up conflicts to `~/.dotfiles-backup/` |
+| `04-claude` | Native Claude Code installer |
+| `05-dotfiles` | `stow --no-folding` every dir in `stow/` into `$HOME`, then copies the files listed in `configs/manifest`; anything replaced is backed up to `~/.dotfiles-backup/` |
 | `06-git-ssh` | Prompts for git name/email, enables `ssh-agent.socket`, generates `~/.ssh/id_ed25519`, `gh auth login`, uploads the key, pins GitHub host keys |
 | `07-default-apps` | Sets Firefox as browser, Zed for text files |
 
 ## Layout
 
 - `stow/<pkg>/` mirrors `$HOME`. To track a new config: move it into `stow/<pkg>/…` at the same relative path, then `./install.sh dotfiles`.
-- `configs/` holds files that are **copied** once rather than linked, for apps that rewrite their own config (Claude Code).
+- `configs/` holds files that are **copied** rather than linked, because their apps rewrite them (Claude Code settings, Noctalia's GUI settings: theme, wallpaper, favourites). `configs/manifest` lists where each goes. After changing those settings in the app, run `./capture.sh` and commit.
 - `~/.gitconfig` is **not** tracked: it holds your identity + anything `gh`/`git config --global` writes, and includes `~/.config/git/shared.gitconfig`.
 - `mimeapps.list` is not tracked: `xdg-mime` replaces it on write, so `07-default-apps.sh` generates it instead.
 
