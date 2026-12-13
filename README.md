@@ -31,6 +31,7 @@ Run single steps by name: `./install.sh ssh`, `./install.sh packages apps`. Ever
 - `configs/` holds files that are **copied** rather than linked, because their apps rewrite them (Claude Code settings, Noctalia's GUI settings: theme, wallpaper, favourites). `configs/manifest` lists where each goes. After changing those settings in the app, run `./capture.sh` and commit.
 - `~/.gitconfig` is **not** tracked: it holds your identity + anything `gh`/`git config --global` writes, and includes `~/.config/git/shared.gitconfig`.
 - `system/etc/` mirrors `/etc`. Add a file at its target path (e.g. `system/etc/sysctl.d/99-local.conf`), then `./install.sh system`. Prefer `*.d/` drop-ins over replacing whole package-owned files so package updates don't conflict. Files under `sudoers.d/` are checked with `visudo` before install.
+- `greeter-sync.sh` copies the desktop's wallpaper, colours and monitor layout to the login screen. Noctalia does this automatically on every change (`[shell.greeter_sync] auto_sync`); run the script after a fresh install or if the login screen looks stale.
 - `mimeapps.list` is not tracked: `xdg-mime` replaces it on write, so `07-default-apps.sh` generates it instead.
 
 ## Manual steps after install
