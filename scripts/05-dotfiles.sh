@@ -43,9 +43,18 @@ done < <(read_list "$DOTFILES/configs/manifest")
 # --- fish plugins (stow/fish/.config/fish/fish_plugins) -----------------------
 # Fisher itself comes from the cachyos-fish-config package, so it isn't in the list.
 if have fish && fish -c 'type -q fisher' 2>/dev/null; then
-    fish -c 'fisher update' >/dev/null && ok "fish plugins up to date" || warn "fisher update failed; run: fisher update"
+    fish -c 'fisher update' </dev/null >/dev/null && ok "fish plugins up to date" || warn "fisher update failed; run: fisher update"
 else
     warn "fisher not found; fish plugins not installed"
+fi
+
+# Tide prompt style. Tide keeps it in fish_variables (untracked), so reapply it here.
+# To change it: run `tide configure`, then paste the --auto command it prints below.
+if have fish && fish -c 'type -q tide' 2>/dev/null; then
+    fish -c "tide configure --auto --style=Lean --prompt_colors='True color' --show_time='24-hour format' \
+        --lean_prompt_height='Two lines' --prompt_connection=Disconnected --prompt_spacing=Compact \
+        --icons='Few icons' --transient=No" </dev/null >/dev/null \
+        && ok "Tide prompt configured" || warn "tide configure failed"
 fi
 
 # --- T3 Code theme ----------------------------------------------------------
