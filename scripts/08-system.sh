@@ -60,6 +60,16 @@ for rel in "${changed[@]}"; do
     esac
 done
 
+# Let systemd-resolved own resolv.conf; NetworkManager writes a plain file otherwise,
+# which breaks Tailscale MagicDNS.
+stub=/run/systemd/resolve/stub-resolv.conf
+if [[ $(readlink /etc/resolv.conf) == "$stub" ]]; then
+    ok "/etc/resolv.conf already linked to systemd-resolved"
+else
+    sudo ln -sf "$stub" /etc/resolv.conf
+    ok "linked /etc/resolv.conf to systemd-resolved"
+fi
+
 for u in "${units[@]}"; do
     if systemctl is-enabled --quiet "$u" 2>/dev/null; then
         ok "$u already enabled"

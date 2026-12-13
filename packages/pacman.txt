@@ -10,6 +10,7 @@ micro
 firefox
 meld
 ripgrep
+tailscale
 
 # Login screen (configured by system/etc/greetd + scripts/09-greeter.sh)
 greetd
