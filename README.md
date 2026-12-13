@@ -1,0 +1,38 @@
+# dotfiles
+
+Bootstrap for a fresh CachyOS (niri + Noctalia) install.
+
+## New machine
+
+```sh
+# repo is cloned over HTTPS because there's no SSH key yet
+git clone https://github.com/<you>/dotfiles ~/dotfiles
+~/dotfiles/install.sh
+```
+
+If the repo is private, run `sudo pacman -S github-cli && gh auth login` first and clone with `gh repo clone`.
+
+Run single steps by name: `./install.sh ssh`, `./install.sh packages apps`. Every step is idempotent.
+
+| Step | What it does |
+|---|---|
+| `01-paru` | Installs paru (CachyOS repo, AUR fallback) |
+| `02-packages` | Installs `packages/pacman.txt` + `packages/aur.txt` |
+| `03-1password` | Imports 1Password's signing key, installs `1password` + `1password-cli` |
+| `04-claude` | Native Claude Code installer; seeds `~/.claude/settings.json` if missing |
+| `05-dotfiles` | `stow --no-folding` every dir in `stow/` into `$HOME`; backs up conflicts to `~/.dotfiles-backup/` |
+| `06-git-ssh` | Prompts for git name/email, enables `ssh-agent.socket`, generates `~/.ssh/id_ed25519`, `gh auth login`, uploads the key, pins GitHub host keys |
+| `07-default-apps` | Sets Firefox as browser, Zed for text files |
+
+## Layout
+
+- `stow/<pkg>/` mirrors `$HOME`. To track a new config: move it into `stow/<pkg>/…` at the same relative path, then `./install.sh dotfiles`.
+- `configs/` holds files that are **copied** once rather than linked, for apps that rewrite their own config (Claude Code).
+- `~/.gitconfig` is **not** tracked: it holds your identity + anything `gh`/`git config --global` writes, and includes `~/.config/git/shared.gitconfig`.
+- `mimeapps.list` is not tracked: `xdg-mime` replaces it on write, so `07-default-apps.sh` generates it instead.
+
+## Manual steps after install
+
+1. Open 1Password, sign in, enable system auth / CLI integration and the Firefox extension.
+2. Run `claude` and log in.
+3. Switch this repo's remote to SSH: `git remote set-url origin git@github.com:<you>/dotfiles.git`
