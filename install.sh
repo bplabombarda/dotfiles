@@ -19,7 +19,7 @@ for step in "$DOTFILES"/scripts/[0-9]*.sh; do
         (( match )) || continue
     fi
     log "$name"
-    bash "$step"
+    bash "$step" || die "$name failed; later steps were not run. Fix it, then rerun: ./install.sh ${*:-}"
 done
 
 log "Done."
