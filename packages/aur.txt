@@ -1,0 +1,2 @@
+# AUR packages (paru -S --needed). 1password is handled by scripts/03-1password.sh.
+# visual-studio-code-bin   # Microsoft build of VS Code, if you prefer it over zed/code

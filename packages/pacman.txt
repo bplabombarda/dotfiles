@@ -1,0 +1,26 @@
+# Official repo packages (pacman -S --needed). One per line; # for comments.
+
+# Base / already part of current setup
+git
+openssh
+base-devel
+fish
+alacritty
+micro
+firefox
+meld
+ripgrep
+
+# Dev tools
+github-cli
+stow
+zed
+# code              # VS Code (OSS build, Open VSX marketplace)
+jq
+fd
+fzf
+
+# Comms
+signal-desktop
+discord
+
