@@ -3,3 +3,4 @@
 # Apply: ./install.sh dotfiles      Capture live changes back: ./capture.sh
 claude/settings.json            .claude/settings.json
 noctalia/settings.toml          .local/state/noctalia/settings.toml
+t3/rose-pine.json               .t3/userdata/themes/rose-pine.json
