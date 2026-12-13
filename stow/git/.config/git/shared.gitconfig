@@ -1,0 +1,21 @@
+# Shared git settings (tracked). Identity and anything `git config --global`
+# writes live in ~/.gitconfig, which includes this file and is NOT tracked.
+[init]
+    defaultBranch = main
+[pull]
+    rebase = true
+[push]
+    autoSetupRemote = true
+[fetch]
+    prune = true
+[rebase]
+    autoStash = true
+[diff]
+    tool = meld
+[merge]
+    tool = meld
+    conflictStyle = zdiff3
+[core]
+    editor = micro
+[url "git@github.com:"]
+    pushInsteadOf = https://github.com/
