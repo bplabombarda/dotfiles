@@ -1,0 +1,18 @@
+#%PAM-1.0
+# greetd (Noctalia Greeter) login stack.
+# The greetd package default plus the gnome-keyring hooks SDDM uses, so the
+# password typed at the greeter also unlocks the "login" keyring.
+# A leading "-" skips the line silently if the module is not installed.
+
+auth       required     pam_securetty.so
+auth       requisite    pam_nologin.so
+auth       include      system-local-login
+-auth      optional     pam_gnome_keyring.so
+
+account    include      system-local-login
+
+password   include      system-local-login
+-password  optional     pam_gnome_keyring.so use_authtok
+
+session    include      system-local-login
+-session   optional     pam_gnome_keyring.so auto_start
