@@ -5,7 +5,6 @@ git
 openssh
 base-devel
 fish
-alacritty
 ghostty
 micro
 firefox
