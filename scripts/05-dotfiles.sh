@@ -40,6 +40,14 @@ while read -r src dest; do
     ok "copied $src → ~/$dest"
 done < <(read_list "$DOTFILES/configs/manifest")
 
+# --- fish plugins (stow/fish/.config/fish/fish_plugins) -----------------------
+# Fisher itself comes from the cachyos-fish-config package, so it isn't in the list.
+if have fish && fish -c 'type -q fisher' 2>/dev/null; then
+    fish -c 'fisher update' >/dev/null && ok "fish plugins up to date" || warn "fisher update failed; run: fisher update"
+else
+    warn "fisher not found; fish plugins not installed"
+fi
+
 # --- T3 Code theme ----------------------------------------------------------
 # The theme file is copied above; selecting it lives in T3's own settings.json.
 # ~/.t3/bin/t3 only appears after T3's first launch, so call its bundled CLI directly.

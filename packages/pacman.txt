@@ -23,6 +23,8 @@ zed
 jq
 fd
 fzf
+bat                 # previews in fzf.fish
+zoxide              # `z` directory jumping; activated in fish conf.d
 mise                # per-project tool versions (node, python, …); activated in fish conf.d
 docker
 docker-compose
