@@ -6,6 +6,7 @@ legcord                    # Discord client (legcord-bin = prebuilt alternative)
 
 # Dev
 bruno-bin                  # API client (bruno = build from source)
+t3code-bin                 # T3 Code: desktop app for local coding agents
 
 # Media
 tidal-hifi-bin             # Tidal streaming (wraps the web player)
