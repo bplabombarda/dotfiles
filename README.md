@@ -34,5 +34,5 @@ Run single steps by name: `./install.sh ssh`, `./install.sh packages apps`. Ever
 ## Manual steps after install
 
 1. Open 1Password, sign in, enable system auth / CLI integration and the Firefox extension.
-2. Run `claude` and log in.
+2. Run `claude` and `codex` and log in to each.
 3. Switch this repo's remote to SSH: `git remote set-url origin git@github.com:<you>/dotfiles.git`
