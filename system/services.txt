@@ -1,3 +1,4 @@
 # systemd units to enable (system-wide), one per line. Already-enabled units are skipped.
 # CachyOS enables NetworkManager, bluetooth, sddm, ufw, snapper timers etc. itself;
 # only list what you add on top.
+docker.socket       # starts dockerd on first use
