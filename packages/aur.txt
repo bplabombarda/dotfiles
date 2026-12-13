@@ -3,3 +3,6 @@
 
 # Comms
 legcord                    # Discord client (legcord-bin = prebuilt alternative)
+
+# Media
+tidal-hifi-bin             # Tidal streaming (wraps the web player)
