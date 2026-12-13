@@ -11,6 +11,10 @@ firefox
 meld
 ripgrep
 
+# Login screen (configured by system/etc/greetd + scripts/09-greeter.sh)
+greetd
+noctalia-greeter
+
 # Dev tools
 github-cli
 stow
